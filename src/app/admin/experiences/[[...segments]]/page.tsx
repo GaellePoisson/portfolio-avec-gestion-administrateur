@@ -166,10 +166,10 @@ export default function ExperiencesPage() {
                   <TextField fullWidth multiline rows={3} label="Description" value={form.description} onChange={handleChange('description')} />
                 </Grid>
                 <Grid item xs={12} sm={6}>
-                  <TextField fullWidth label="Date de début (AAAA-MM)" type="month" value={form.startDate} onChange={handleChange('startDate')} required slotProps={{ input: { max: undefined } }} />
+                  <TextField fullWidth label="Date de début (AAAA-MM)" type="month" value={form.startDate} onChange={handleChange('startDate')} required />
                 </Grid>
                 <Grid item xs={12} sm={6}>
-                  <TextField fullWidth label="Date de fin (AAAA-MM)" type="month" value={form.endDate} onChange={handleChange('endDate')} disabled={form.current} slotProps={{ input: { max: undefined } }} />
+                  <TextField fullWidth label="Date de fin (AAAA-MM)" type="month" value={form.endDate} onChange={handleChange('endDate')} disabled={form.current} />
                 </Grid>
                 <Grid item xs={12}>
                   <FormControlLabel control={<Checkbox checked={form.current} onChange={handleChange('current')} />} label="Poste actuel" />

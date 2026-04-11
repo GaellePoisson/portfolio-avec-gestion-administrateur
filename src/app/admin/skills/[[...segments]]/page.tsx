@@ -188,9 +188,3 @@ export default function SkillsPage() {
     </PageContainer>
   );
 }
-          show: `Compétence ${showId ?? ''}`,
-        }}
-      />
-    </PageContainer>
-  );
-}

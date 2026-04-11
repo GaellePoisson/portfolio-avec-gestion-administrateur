@@ -162,10 +162,10 @@ export default function EducationPage() {
                   <TextField fullWidth label="Spécialité / Domaine" value={form.field} onChange={handleChange('field')} />
                 </Grid>
                 <Grid item xs={12} sm={6}>
-                  <TextField fullWidth label="Date de début (AAAA-MM)" type="month" value={form.startDate} onChange={handleChange('startDate')} required slotProps={{ input: { max: undefined } }} />
+                  <TextField fullWidth label="Date de début (AAAA-MM)" type="month" value={form.startDate} onChange={handleChange('startDate')} required />
                 </Grid>
                 <Grid item xs={12} sm={6}>
-                  <TextField fullWidth label="Date de fin (AAAA-MM)" type="month" value={form.endDate} onChange={handleChange('endDate')} slotProps={{ input: { max: undefined } }} />
+                  <TextField fullWidth label="Date de fin (AAAA-MM)" type="month" value={form.endDate} onChange={handleChange('endDate')} />
                 </Grid>
               </Grid>
             </CardContent>

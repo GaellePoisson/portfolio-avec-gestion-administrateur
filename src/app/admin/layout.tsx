@@ -64,6 +64,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       }}
       router={{
         pathname: typeof window !== 'undefined' ? window.location.pathname : '/admin',
+        searchParams: typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : new URLSearchParams(),
         navigate: (path) => router.push(String(path)),
       }}
     >

@@ -7,6 +7,7 @@ const navLinks = [
   { href: '/', label: 'Accueil' },
   { href: '/work', label: 'Projets' },
   { href: '/about', label: 'À propos' },
+  { href: '/login', label: 'Connexion' },
 ];
 
 export default function PortfolioLayout({ children }: { children: React.ReactNode }) {
