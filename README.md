@@ -1,132 +1,52 @@
-# 🎨 Portfolio SAE 401 — Next.js + MUI Toolpad
+# Gestion d'un Portfolio en Ligne
 
-Application web de gestion de portfolio professionnel développée dans le cadre de la SAE 401.
-
-## 🛠 Stack technique
-
-| Couche | Technologie |
-|--------|------------|
-| Framework | Next.js 14 (App Router) |
-| Langage | TypeScript |
-| UI Admin | MUI Toolpad Core (CRUD, DashboardLayout) |
-| UI Public | CSS Modules custom (style Magic Portfolio) |
-| Auth | JWT via `jose` + cookies httpOnly |
-| Données | Store en mémoire (API Routes) |
+**Conception d'une interface Front-End interactive avec React et Next.js**
 
 ---
 
+## 📌 Description
 
-## 🔐 Authentification
+Ce projet consiste à développer une application web permettant de gérer et de consulter un portfolio professionnel en ligne. Cette plateforme permet à un étudiant ou un professionnel de présenter son CV, ses compétences et ses projets à des recruteurs de manière dynamique.
 
-| Rôle | Email | Mot de passe |
-|------|-------|--------------|
-| Administrateur | `admin@portfolio.fr` | `admin123` |
+L'application distingue deux types d'utilisateurs :
 
-> Pour changer les identifiants, créez un fichier `.env.local` :
-> ```env
-> ADMIN_EMAIL=votre@email.fr
-> ADMIN_PASSWORD=votre_mot_de_passe
-> JWT_SECRET=votre_secret_jwt_tres_long
-> ```
+* **Administrateur :** Le créateur du portfolio, qui possède les droits pour gérer l'intégralité du contenu via une interface d'administration sécurisée.
+* **Visiteur :** Un recruteur ou un utilisateur externe consultant le portfolio en lecture seule.
 
 ---
 
-## 📁 Structure du projet
+## 🛠️ Technologies utilisées
 
-```
-src/
-├── app/
-│   ├── (portfolio)/          # Pages publiques du portfolio
-│   │   ├── layout.tsx        # Navigation publique
-│   │   ├── page.tsx          # Page d'accueil (Hero + Projets + Skills)
-│   │   ├── work/page.tsx     # Liste complète des projets
-│   │   └── about/page.tsx    # CV / À propos
-│   │
-│   ├── login/page.tsx        # Page de connexion admin
-│   │
-│   ├── admin/                # Interface d'administration
-│   │   ├── layout.tsx        # DashboardLayout Toolpad Core
-│   │   ├── page.tsx          # Dashboard avec statistiques
-│   │   ├── projects/[[...segments]]/page.tsx    # CRUD Projets
-│   │   ├── skills/[[...segments]]/page.tsx      # CRUD Compétences
-│   │   ├── experiences/[[...segments]]/page.tsx # CRUD Expériences
-│   │   ├── education/[[...segments]]/page.tsx   # CRUD Formations
-│   │   └── profile/page.tsx  # Édition des infos personnelles
-│   │
-│   └── api/                  # API Routes (backend simulé)
-│       ├── auth/login/       # POST — connexion
-│       ├── auth/logout/      # POST — déconnexion
-│       ├── projects/         # GET (liste), POST (créer)
-│       ├── projects/[id]/    # GET, PUT, DELETE
-│       ├── skills/           # GET, POST
-│       ├── skills/[id]/      # GET, PUT, DELETE
-│       ├── experiences/      # GET, POST
-│       ├── experiences/[id]/ # GET, PUT, DELETE
-│       ├── education/        # GET, POST
-│       ├── education/[id]/   # GET, PUT, DELETE
-│       └── profile/          # GET, PUT
-│
-├── lib/
-│   ├── store.ts              # Store de données en mémoire
-│   └── auth.ts               # Utilitaires JWT / session
-│
-└── middleware.ts             # Protection des routes /admin
-```
+* **React / Next.js** : Framework principal pour le développement de l'interface.
+* **React Hooks** : Utilisation de `useState` et `useEffect` pour la gestion des états.
+* **MUI Toolpad Core** : Pour l'implémentation rapide d'une interface CRUD fonctionnelle.
 
 ---
 
-## 🌐 Pages & Routes
+## 📂 Structure du projet
 
-### Portfolio public
+L'architecture du projet est pensée pour la réutilisabilité des composants et la clarté du code :
 
-| URL | Description |
-|-----|-------------|
-| `/` | Accueil : Hero, projets en vedette, aperçu skills |
-| `/work` | Tous les projets |
-| `/about` | CV : bio, expériences, formations, compétences |
-
-### Administration
-
-| URL | Description |
-|-----|-------------|
-| `/login` | Page de connexion |
-| `/admin` | Dashboard avec statistiques |
-| `/admin/projects` | Liste des projets |
-| `/admin/projects/new` | Créer un projet |
-| `/admin/projects/:id` | Voir un projet |
-| `/admin/projects/:id/edit` | Modifier un projet |
-| `/admin/skills` | Liste des compétences (idem pattern CRUD) |
-| `/admin/experiences` | Liste des expériences |
-| `/admin/education` | Liste des formations |
-| `/admin/profile` | Éditer les informations personnelles |
+* `/app` (ou `/pages`) : Contient les différentes routes de l'application (Login, Dashboard administrateur, Vue publique du portfolio).
+* `/components` : Regroupe l'ensemble des composants UI réutilisables (formulaires de connexion, cartes de projets, tableaux de gestion).
+* `/services` : Logique de communication avec l'API pour effectuer les opérations de création, lecture, modification et suppression.
+* `/public` : Dossier contenant les ressources statiques (images, logos, icônes).
 
 ---
 
-## 🔧 Personnalisation
+## 🔐 Fonctionnalités principales
 
-### Modifier le contenu initial
-
-Éditez `src/lib/store.ts` pour modifier les données de démarrage (projets, compétences, etc.).
-
-### Connecter une vraie base de données
-
-Remplacez les méthodes du `store` dans `src/lib/store.ts` par des appels à votre ORM (Prisma, Drizzle...) ou API externe.
-
-### Modifier le design public
-
-Le CSS global est dans `src/app/globals.css` — toutes les variables de couleur/typographie sont en CSS custom properties dans `:root`.
+* **Authentification** : Page de connexion avec validation d'email et mot de passe pour accéder au backoffice.
+* **Gestion de contenu (CRUD)** : Interface complète permettant d'ajouter, modifier ou supprimer des expériences, des compétences, des projets et des formations.
+* **Interface Réactive** : Utilisation de composants réutilisables pour une navigation fluide et une gestion simplifiée des données.
 
 ---
 
-## 🚢 Déploiement Vercel (BONUS)
+## 👥 Équipe
 
-1. Pushez votre code sur GitHub
-2. Importez le repo sur [vercel.com](https://vercel.com/new)
-3. Ajoutez les variables d'environnement dans les settings Vercel
-4. Deploy !
+Projet réalisé par trois étudiants en 2ème année de BUT MMI à l'IUT de Cergy-Pontoise :
 
----
+* [Hakan Gunduz](https://www.linkedin.com/in/hakan-gunduz9514027/) - LinkedIn
+* [Yosra Mesbahi](https://www.linkedin.com/in/yosra-mesbahi/) - LinkedIn
+* [Gaëlle Poisson](https://www.linkedin.com/in/gaëlle-poisson/) - LinkedIn
 
-## 👥 Auteurs
-
-Projet réalisé dans le cadre de la **SAE 401**
